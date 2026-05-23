@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JITO Hyderabad. AI for Business Leaders. Digital Scholar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F5EDD6;
+    --gold-pale: #FBF7EE;
+    --ink: #1A1410;
+    --ink-mid: #3D3228;
+    --ink-soft: #6B5C4E;
+    --ink-muted: #9E8E82;
+    --cream: #FDFAF5;
+    --cream-dark: #F3EDE3;
+    --white: #FFFFFF;
+    --border: rgba(201,168,76,0.25);
+    --border-light: rgba(201,168,76,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* COVER */
+  .cover {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover-deco {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12);
+    pointer-events: none;
+  }
+  .cover-deco-1 { width: 480px; height: 480px; top: -120px; right: -120px; }
+  .cover-deco-2 { width: 280px; height: 280px; bottom: 60px; left: -80px; }
+  .cover-deco-3 { width: 160px; height: 160px; top: 40%; right: 80px; border-color: rgba(201,168,76,0.07); }
+
+  .cover-top { display: flex; justify-content: space-between; align-items: flex-start; }
+
+  .brand-mark {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .confidential-tag {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+    color: rgba(201,168,76,0.6);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .cover-mid {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0 60px;
+  }
+
+  .cover-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  .cover-eyebrow::before {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 48px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+  .cover-eyebrow span {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    line-height: 1.08;
+    margin-bottom: 20px;
+  }
+
+  .cover-subtitle {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.04em;
+  }
+
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .cover-meta-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .cover-meta-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .cover-meta-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.88);
+  }
+
+  /* MAIN CONTENT */
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  hr.section-divider {
+    border: none;
+    border-top: 1px solid var(--border-light);
+    margin: 64px 0;
+  }
+
+  /* EYEBROW */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 20px;
+  }
+  .eyebrow::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 48px;
+    background: var(--border);
+  }
+
+  /* OVERVIEW BLOCK */
+  .overview-block {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 52px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .overview-deco {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+    pointer-events: none;
+  }
+  .overview-deco-1 { width: 320px; height: 320px; top: -80px; right: -80px; }
+  .overview-deco-2 { width: 180px; height: 180px; bottom: -40px; left: 40px; }
+
+  .overview-block .eyebrow { margin-bottom: 24px; }
+
+  .overview-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .overview-body {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.8;
+    max-width: 660px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .overview-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    margin-top: 44px;
+    background: rgba(201,168,76,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-cell {
+    background: rgba(255,255,255,0.04);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .section-intro {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 600px;
+  }
+
+  /* MODULE CARDS */
+  .module-card {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .module-header {
+    background: var(--ink);
+    padding: 32px 40px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .module-header-deco {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+    pointer-events: none;
+  }
+  .module-header-deco-1 { width: 200px; height: 200px; top: -60px; right: -40px; }
+  .module-header-deco-2 { width: 100px; height: 100px; bottom: -30px; right: 80px; }
+
+  .module-number-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .module-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(201,168,76,0.18);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .module-tag {
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+    color: rgba(201,168,76,0.8);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  .module-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+  }
+
+  .module-body {
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .module-field { display: flex; flex-direction: column; gap: 10px; }
+
+  .field-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .field-label::after {
+    content: '';
+    display: block;
+    height: 1px;
+    flex: 1;
+    background: var(--border-light);
+  }
+
+  .field-body {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--ink-mid);
+    line-height: 1.7;
+  }
+
+  /* bullet list */
+  .topic-list { list-style: none; display: flex; flex-direction: column; }
+  .topic-list li {
+    position: relative;
+    padding: 10px 0 10px 18px;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .topic-list li:last-child { border-bottom: none; }
+  .topic-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .outcome-box {
+    background: var(--gold-pale);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--ink-mid);
+    line-height: 1.7;
+  }
+
+  /* INVESTMENT BLOCK */
+  .investment-block {
+    background: var(--ink);
+    border-radius: 16px;
+    padding: 52px 56px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .investment-deco {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+    pointer-events: none;
+  }
+  .investment-deco-1 { width: 360px; height: 360px; top: -100px; right: -100px; }
+  .investment-deco-2 { width: 200px; height: 200px; bottom: -60px; left: -40px; }
+
+  .investment-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .investment-note {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .investment-sub {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.35);
+    position: relative;
+    z-index: 1;
+  }
+
+  .inclusions-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .inclusion-list { list-style: none; display: flex; flex-direction: column; position: relative; z-index: 1; }
+  .inclusion-list li {
+    position: relative;
+    padding: 10px 0 10px 18px;
+    font-size: 13.5px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .inclusion-list li:last-child { border-bottom: none; }
+  .inclusion-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 40px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-center {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  .footer-confidentiality {
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding-top: 20px;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    margin-top: 8px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .cover { padding: 40px 28px; }
+    .cover-bottom { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .cover-top { flex-direction: column; gap: 16px; }
+    .page { padding: 48px 24px; }
+    .overview-block { padding: 36px 28px; }
+    .overview-stats { grid-template-columns: repeat(2, 1fr); }
+    .module-header { padding: 28px 24px; }
+    .module-body { padding: 28px 24px; }
+    .investment-block { grid-template-columns: 1fr; padding: 36px 28px; gap: 32px; }
+    footer { flex-direction: column; align-items: flex-start; padding: 36px 28px; }
+    .footer-center { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="cover-deco cover-deco-1"></div>
+  <div class="cover-deco cover-deco-2"></div>
+  <div class="cover-deco cover-deco-3"></div>
+
+  <div class="cover-top">
+    <div class="brand-mark">Digital Scholar</div>
+    <div class="confidential-tag">Confidential</div>
+  </div>
+
+  <div class="cover-mid">
+    <div class="cover-eyebrow">
+      <span>Training Proposal</span>
+    </div>
+    <h1 class="cover-title">AI for Business<br>Leaders</h1>
+    <p class="cover-subtitle">A 4-Hour Power Session for the Next Generation of Family Business Leaders</p>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-meta-group">
+      <div class="cover-meta-label">Client</div>
+      <div class="cover-meta-value">JITO Hyderabad</div>
+    </div>
+    <div class="cover-meta-group">
+      <div class="cover-meta-label">Audience</div>
+      <div class="cover-meta-value">Youth Members</div>
+    </div>
+    <div class="cover-meta-group">
+      <div class="cover-meta-label">Participants</div>
+      <div class="cover-meta-value">60 to 100</div>
+    </div>
+    <div class="cover-meta-group">
+      <div class="cover-meta-label">Duration</div>
+      <div class="cover-meta-value">4 Hours</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="page">
+
+  <!-- OVERVIEW -->
+  <div class="overview-block">
+    <div class="overview-deco overview-deco-1"></div>
+    <div class="overview-deco overview-deco-2"></div>
+    <div class="eyebrow">Training Overview</div>
+    <h2 class="overview-title">What This Session Is Built To Do</h2>
+    <p class="overview-body">
+      A high-energy, hands-on 4-hour session built for JITO youth members running or entering family businesses across mixed industries. Four focused modules: AI literacy to set the foundation, prompt engineering to build the core skill, GenAI for business to show real use cases and common mistakes, and a full Claude masterclass to set up a working AI system for their business. Every concept is demonstrated live. Every module ends with a challenge the room participates in.
+    </p>
+    <div class="overview-stats">
+      <div class="stat-cell">
+        <div class="stat-label">Client</div>
+        <div class="stat-value">JITO Hyderabad</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Participants</div>
+        <div class="stat-value">60 to 100</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Total Modules</div>
+        <div class="stat-value">4</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Duration</div>
+        <div class="stat-value">4 Hours</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- MODULES -->
+  <div class="eyebrow">Curriculum</div>
+  <h2 class="section-title">Module-by-Module Breakdown</h2>
+  <p class="section-intro">Four tightly structured modules. Built to move fast, stay practical, and leave every participant with something they can use the same week.</p>
+
+  <!-- MODULE 1 -->
+  <div class="module-card">
+    <div class="module-header">
+      <div class="module-header-deco module-header-deco-1"></div>
+      <div class="module-header-deco module-header-deco-2"></div>
+      <div class="module-number-row">
+        <div class="module-num">01</div>
+        <div class="module-tag">Foundation</div>
+      </div>
+      <div class="module-title">AI Literacy. What It Is, What It Is Not, and Why It Matters Now</div>
+    </div>
+    <div class="module-body">
+      <div class="module-field">
+        <div class="field-label">Objective</div>
+        <div class="outcome-box">Every participant understands what AI actually is, how it fits their business, and why the window to act early is right now.</div>
+      </div>
+      <div class="module-field">
+        <div class="field-label">Topics Covered</div>
+        <ul class="topic-list">
+          <li>What AI is and what it is not. Kill the sci-fi myths in the first 5 minutes. The actual definition, how large language models work without the jargon, and why AI in 2025 is fundamentally different from anything that came before.</li>
+          <li>How family businesses in retail, manufacturing, and services are already using AI today. Real examples, real numbers, real time saved. Not case studies from Silicon Valley. Examples from businesses that look like theirs.</li>
+          <li>The shift from AI as a tool to AI as a team member who never sleeps. What changes when you stop using AI occasionally and start delegating to it systematically.</li>
+          <li>ChatGPT vs Claude vs Gemini vs Grok vs Perplexity. A live side-by-side comparison on the same task so the room can see the difference, not just hear about it.</li>
+          <li>The only mindset shift that matters. Stop typing queries. Start giving assignments. Why this one change determines whether AI saves you 30 minutes a week or 30 hours.</li>
+        </ul>
+      </div>
+      <div class="module-field">
+        <div class="field-label">Outcome</div>
+        <div class="field-body">Participants understand the real-world stakes, can tell the difference between the major AI tools, and know exactly which one fits their business type and why.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 2 -->
+  <div class="module-card">
+    <div class="module-header">
+      <div class="module-header-deco module-header-deco-1"></div>
+      <div class="module-header-deco module-header-deco-2"></div>
+      <div class="module-number-row">
+        <div class="module-num">02</div>
+        <div class="module-tag">Core Skill</div>
+      </div>
+      <div class="module-title">Prompt Engineering. The Skill Nobody Taught You</div>
+    </div>
+    <div class="module-body">
+      <div class="module-field">
+        <div class="field-label">Objective</div>
+        <div class="outcome-box">Participants move from vague one-liners to structured prompts that get finished, usable work on the first try.</div>
+      </div>
+      <div class="module-field">
+        <div class="field-label">Topics Covered</div>
+        <ul class="topic-list">
+          <li>Why bad prompts waste time and how to spot them instantly. The 5 most common prompting mistakes business owners make and what each one costs in time and output quality.</li>
+          <li>The RCTF framework: Role, Context, Task, Format. The one structure that works across every business use case, every tool, and every department. Once you know this, you never prompt blindly again.</li>
+          <li>Live demo: Same business task, 3 different prompts, 3 wildly different outputs. The room votes on the winner and we break down exactly why it won.</li>
+          <li>Hands-on prompting round: every participant writes a prompt for a real task from their own business. Rishi reviews live, corrects in real time, and shows the improved output on screen.</li>
+          <li>Business prompts that actually get used: vendor negotiation emails, staff briefings, sales pitch scripts, Instagram captions, WhatsApp broadcasts, and investor summaries. Built live, not just described.</li>
+          <li>The one-shot vs multi-shot approach. When to refine the prompt vs when to start over. How to have a conversation with AI instead of shouting instructions at it.</li>
+        </ul>
+      </div>
+      <div class="module-field">
+        <div class="field-label">Outcome</div>
+        <div class="field-body">Participants leave with the RCTF framework memorised, at least one business prompt they built themselves during the session, and the ability to get usable output from any AI tool on the first or second try.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 3 -->
+  <div class="module-card">
+    <div class="module-header">
+      <div class="module-header-deco module-header-deco-1"></div>
+      <div class="module-header-deco module-header-deco-2"></div>
+      <div class="module-number-row">
+        <div class="module-num">03</div>
+        <div class="module-tag">Application</div>
+      </div>
+      <div class="module-title">GenAI for Your Business. Real Use Cases, Not Theory</div>
+    </div>
+    <div class="module-body">
+      <div class="module-field">
+        <div class="field-label">Objective</div>
+        <div class="outcome-box">Every participant walks away with AI use cases mapped to their specific business function and a clear picture of how automation works end to end.</div>
+      </div>
+      <div class="module-field">
+        <div class="field-label">Topics Covered</div>
+        <ul class="topic-list">
+          <li>Content and marketing at speed: product descriptions, Instagram captions, WhatsApp broadcast messages, sales pitches, email newsletters, and ad copy. All built live during the session using real business scenarios from the room.</li>
+          <li>Visual content without a designer: how to use AI image and video tools to create product visuals, presentation decks, explainer videos, and branded content in minutes, not days.</li>
+          <li>Operations and sales support: SOP drafting, vendor comparison emails, follow-up templates, objection handling scripts, and meeting summaries. Practical outputs a business can use the same week.</li>
+          <li>Common mistakes every business owner makes with AI: hallucinations and how to catch them, the copy-paste trap, what data should never go into a public AI tool, and a 60-second review habit that prevents 90 percent of costly errors.</li>
+          <li>Rapid-fire live build: someone from the audience names a real business problem. Rishi builds the AI output on screen in 90 seconds. No prep. No script. This is where the room sees what is actually possible.</li>
+          <li>A curated walkthrough of the best AI tools available today by category: content, visuals, research, communication, and productivity. A live demo of each one on a real task so the room knows what to reach for and when.</li>
+        </ul>
+      </div>
+      <div class="module-field">
+        <div class="field-label">Outcome</div>
+        <div class="field-body">Participants identify their top three time-draining tasks, leave with AI-generated outputs for at least one of them built during the session, and understand how automation can be applied to their specific business context.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 4 -->
+  <div class="module-card">
+    <div class="module-header">
+      <div class="module-header-deco module-header-deco-1"></div>
+      <div class="module-header-deco module-header-deco-2"></div>
+      <div class="module-number-row">
+        <div class="module-num">04</div>
+        <div class="module-tag">Masterclass</div>
+      </div>
+      <div class="module-title">Claude Masterclass. The Full Ecosystem Walkthrough</div>
+    </div>
+    <div class="module-body">
+      <div class="module-field">
+        <div class="field-label">Objective</div>
+        <div class="outcome-box">Participants go deep into Claude as a business operating system, covering why it wins over other tools and how to set it up to work for their specific business.</div>
+      </div>
+      <div class="module-field">
+        <div class="field-label">Topics Covered</div>
+        <ul class="topic-list">
+          <li>Claude vs ChatGPT vs Gemini. A side-by-side comparison on memory, accuracy, file handling, and business-grade output quality.</li>
+          <li>Claude Projects and Memory setup. How to make Claude remember your business, your tone, and your preferences across every conversation.</li>
+          <li>Skills. How to build reusable instruction sets so Claude executes recurring tasks the same way every single time.</li>
+          <li>Claude for specific business workflows: content calendars, vendor communications, financial summaries, and team briefings built end to end.</li>
+          <li>Live build: Rishi sets up a working Claude workflow for a business type from the room. Start to finish, in real time.</li>
+        </ul>
+      </div>
+      <div class="module-field">
+        <div class="field-label">Outcome</div>
+        <div class="field-body">Participants leave with Claude configured for their business and at least one reusable workflow ready to run from Day 1.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- INVESTMENT -->
+  <div class="eyebrow">Investment</div>
+  <div class="investment-block">
+    <div class="investment-deco investment-deco-1"></div>
+    <div class="investment-deco investment-deco-2"></div>
+    <div>
+      <div class="eyebrow" style="margin-bottom: 16px;">Engagement Fee</div>
+      <div class="investment-amount">INR 4,00,000</div>
+      <div class="investment-note">+ 18% GST applicable</div>
+      <div class="investment-sub">+ Conveyance fees for in-person delivery in Hyderabad</div>
+    </div>
+    <div>
+      <div class="inclusions-title">What Is Included</div>
+      <ul class="inclusion-list">
+        <li>Full 4-hour in-person delivery in Hyderabad</li>
+        <li>All session materials and reference guides</li>
+        <li>Q and A at the end of the session</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Digital Scholar</div>
+  <div class="footer-center">JITO Hyderabad. AI for Business Leaders. 2025</div>
+  <div class="footer-confidentiality">This document is confidential and prepared exclusively for JITO Hyderabad. Not for distribution.</div>
+</footer>
+
+</body>
+</html>
